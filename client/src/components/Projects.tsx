@@ -58,27 +58,6 @@ export default function Projects() {
       }
     },
     {
-      title: "AI Quiz Maker",
-      description: "Implemented a Generative AI document-to-quiz system using OpenAI LLM integration and a RAG pipeline (vector embeddings + retrieval) to generate grounded quizzes from PDFs and doc files, and publish them via shareable URLs.",
-      category: "GenAI / RAG Application",
-      image: (
-        <div className="w-full h-full bg-gradient-to-r from-fuchsia-600 to-indigo-700 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-white -mt-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5h6m-6 4h6m-6 4h6M7 4h10a2 2 0 012 2v14a1 1 0 01-1 1H6a1 1 0 01-1-1V6a2 2 0 012-2z" />
-          </svg>
-        </div>
-      ),
-      skills: [
-        { name: "OpenAI", type: "tech" as const },
-        { name: "RAG Pipeline", type: "tech" as const },
-        { name: "Vector Embeddings", type: "tech" as const },
-        { name: "LLM Integration", type: "tech" as const }
-      ],
-      links: {
-        live: "https://quiz.itsurl.com"
-      }
-    },
-    {
       title: "URL Shortner",
       description: "A simple URL Shortner. Used AWS Services like: Lambda to generate short url, DynamoDB to store the mappings, API Gateway for Lambda trigger, Hosted Zones for custom domain integration.",
       category: "AWS Serverless Application",

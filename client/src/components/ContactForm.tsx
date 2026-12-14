@@ -12,10 +12,19 @@ import { motion } from "framer-motion";
 import { apiRequest } from "@/lib/queryClient";
 
 const formSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters" }),
-  email: z.string().email({ message: "Please enter a valid email address" }),
-  subject: z.string().min(2, { message: "Subject must be at least 2 characters" }),
-  message: z.string().min(10, { message: "Message must be at least 10 characters" }),
+  // Keep in sync with the server-side schema in api/contact.ts.
+  name: z.string().trim()
+    .min(2, { message: "Name must be at least 2 characters" })
+    .max(100, { message: "Name must be at most 100 characters" }),
+  email: z.string().trim()
+    .email({ message: "Please enter a valid email address" })
+    .max(200, { message: "Email must be at most 200 characters" }),
+  subject: z.string().trim()
+    .min(2, { message: "Subject must be at least 2 characters" })
+    .max(200, { message: "Subject must be at most 200 characters" }),
+  message: z.string().trim()
+    .min(10, { message: "Message must be at least 10 characters" })
+    .max(5000, { message: "Message must be at most 5000 characters" }),
 });
 
 type FormValues = z.infer<typeof formSchema>;

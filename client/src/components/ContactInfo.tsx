@@ -44,8 +44,8 @@ export default function ContactInfo() {
           </div>
           <div>
             <h4 className="font-medium mb-1">Mobile</h4>
-            <a href="tel:+971525759348" className="text-primary hover:underline">
-              +971 52 575 9348
+            <a href="tel:+918390226655" className="text-primary hover:underline">
+              +91 8390226655
             </a>
           </div>  
         </div>
@@ -56,7 +56,7 @@ export default function ContactInfo() {
           </div>
           <div>
             <h4 className="font-medium mb-1">Location</h4>
-            <p className="text-slate-600 dark:text-slate-400">Dubai, UAE</p>
+            <p className="text-slate-600 dark:text-slate-400">Mumbai, India</p>
           </div>
         </div>
       </div>
