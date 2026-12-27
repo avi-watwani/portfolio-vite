@@ -7,8 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { Layers, Loader2 } from "lucide-react";
-import { motion } from "framer-motion";
+import { Loader2 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
 const formSchema = z.object({
@@ -49,16 +48,16 @@ export default function ContactForm() {
       await apiRequest("POST", "/api/contact", data);
       
       toast({
-        title: "Message sent successfully!",
-        description: "Thank you for contacting me. I'll get back to you soon.",
+        title: "Message sent",
+        description: "Thanks for writing. I'll get back to you soon.",
         variant: "default",
       });
       
       form.reset();
     } catch (error) {
       toast({
-        title: "Something went wrong.",
-        description: "There was an error sending your message. Please try again later.",
+        title: "Your message wasn't sent",
+        description: "Please try again, or email me at avi.watwani@gmail.com.",
         variant: "destructive",
       });
     } finally {
@@ -67,27 +66,20 @@ export default function ContactForm() {
   };
 
   return (
-    <motion.div 
-      className="bg-white dark:bg-slate-800 rounded-xl shadow-xl p-8"
-      initial={{ opacity: 0, x: 30 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
-      <h3 className="text-2xl font-bold mb-6">Send Me a Message</h3>
+    <div>
+      <h3 className="mb-6 text-2xl">Send me a message</h3>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
           <FormField
             control={form.control}
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Name</FormLabel>
+                <FormLabel className="text-base">Name</FormLabel>
                 <FormControl>
                   <Input 
-                    placeholder="Your name" 
                     {...field} 
-                    className="bg-white dark:bg-slate-700"
+                    className="h-12 bg-card text-lg md:text-lg"
                   />
                 </FormControl>
                 <FormMessage />
@@ -100,13 +92,12 @@ export default function ContactForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel className="text-base">Email</FormLabel>
                 <FormControl>
                   <Input 
-                    placeholder="john.doe@example.com" 
                     type="email" 
                     {...field} 
-                    className="bg-white dark:bg-slate-700"
+                    className="h-12 bg-card text-lg md:text-lg"
                   />
                 </FormControl>
                 <FormMessage />
@@ -119,12 +110,11 @@ export default function ContactForm() {
             name="subject"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Subject</FormLabel>
+                <FormLabel className="text-base">Subject</FormLabel>
                 <FormControl>
                   <Input 
-                    placeholder="How can I help you?" 
                     {...field} 
-                    className="bg-white dark:bg-slate-700"
+                    className="h-12 bg-card text-lg md:text-lg"
                   />
                 </FormControl>
                 <FormMessage />
@@ -137,13 +127,12 @@ export default function ContactForm() {
             name="message"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Message</FormLabel>
+                <FormLabel className="text-base">Message</FormLabel>
                 <FormControl>
                   <Textarea 
-                    placeholder="Your message..." 
-                    rows={5} 
+                    rows={6} 
                     {...field} 
-                    className="bg-white dark:bg-slate-700"
+                    className="bg-card text-lg md:text-lg"
                   />
                 </FormControl>
                 <FormMessage />
@@ -153,7 +142,7 @@ export default function ContactForm() {
           
           <Button 
             type="submit" 
-            className="w-full bg-primary hover:bg-blue-600 text-white font-medium py-3 px-4 rounded-lg"
+            className="h-12 rounded-full px-7 text-lg font-semibold bg-float text-[#082e40] hover:bg-float/90"
             disabled={isSubmitting}
           >
             {isSubmitting ? (
@@ -162,14 +151,11 @@ export default function ContactForm() {
                 Sending...
               </>
             ) : (
-              <>
-                <Layers className="mr-2 h-4 w-4" />
-                Send Message
-              </>
+              "Send message"
             )}
           </Button>
         </form>
       </Form>
-    </motion.div>
+    </div>
   );
 }

@@ -19,7 +19,7 @@ export default function NotFound() {
             The page you&apos;re looking for doesn&apos;t exist or has been moved.
           </p>
 
-          <Button asChild className="mt-6 bg-primary text-white hover:bg-blue-600">
+          <Button asChild className="mt-6">
             <Link href="/">Back to Home</Link>
           </Button>
         </CardContent>

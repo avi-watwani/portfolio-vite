@@ -1,155 +1,112 @@
-import ProjectCard from "./ProjectCard";
-import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
-import { FaCodeBranch } from "react-icons/fa";
+import ProjectCard, { type ProjectCardProps } from "@/components/ProjectCard";
 import { CDR_VIEWER_APP_STORE_URL } from "@/lib/cdr-viewer";
+import { START_SQUARE, completeTour } from "@/lib/knights-tour";
+
+const tourPoints = (completeTour([START_SQUARE]) ?? [])
+  .map((sq) => `${(sq % 8) + 0.5},${Math.floor(sq / 8) + 0.5}`)
+  .join(" ");
+
+/** The finished tour: 64 squares, 63 jumps, no repeats. */
+function TourDiagram() {
+  return (
+    <svg viewBox="-0.1 -0.1 8.2 8.2" className="h-full" aria-hidden="true">
+      <rect width="8" height="8" fill="#f3fdfb" />
+      {Array.from({ length: 64 }, (_, i) =>
+        ((i % 8) + Math.floor(i / 8)) % 2 ? (
+          <rect key={i} x={i % 8} y={Math.floor(i / 8)} width="1" height="1" fill="#43cadb" />
+        ) : null,
+      )}
+      <polyline
+        points={tourPoints}
+        fill="none"
+        stroke="#d5301f"
+        strokeWidth="0.1"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** The long way round, and the shortcut. */
+function ShortcutDiagram() {
+  return (
+    <svg viewBox="0 0 420 176" className="h-full max-w-full" fill="none" aria-hidden="true">
+      <path
+        d="M24 140C24 20 92 8 108 58s-34 92 14 96 40-128 92-132 20 122 72 120 26-104 68-104 42 40 42 102"
+        stroke="#f3fdfb"
+        strokeWidth="7"
+        strokeDasharray="1 14"
+        strokeLinecap="round"
+      />
+      <path d="M24 140H396" stroke="#082e40" strokeWidth="9" />
+      <circle cx="24" cy="140" r="17" fill="#ffc629" stroke="#082e40" strokeWidth="6" />
+      <circle cx="396" cy="140" r="17" fill="#d5301f" stroke="#082e40" strokeWidth="6" />
+    </svg>
+  );
+}
+
+const PROJECTS: ProjectCardProps[] = [
+  {
+    title: "Vyapro",
+    category: "Mobile app",
+    description:
+      "GST billing, inventory and books for Indian small businesses. Invoices, parties, stock, receivables and reports, all from your phone.",
+    stack: ["Android", "Expo", "React Native", "Firebase", "TypeScript"],
+    link: { href: "/vyapro", label: "Visit the Vyapro page" },
+    art: <img src="/vyapro-logo.png" alt="" className="h-40 w-40 rounded-[2.2rem]" />,
+    className: "bg-[#ffc629] text-[#082e40] lg:col-span-7",
+  },
+  {
+    title: "CDR View",
+    category: "Mobile app",
+    description:
+      "Opens CorelDRAW .cdr files on iOS and Android and exports them to PDF or JPG. Clean and ad-free.",
+    stack: ["iOS", "Android", "Expo", "React Native", "TypeScript"],
+    link: { href: CDR_VIEWER_APP_STORE_URL, label: "Get it on the App Store" },
+    art: <img src="/cdr-logo.png" alt="" className="h-40 w-40 rounded-[2.2rem]" />,
+    className: "bg-[#c22d1f] text-white lg:col-span-5",
+  },
+  {
+    title: "The Chess Website",
+    category: "Full-stack web app",
+    description:
+      "Real-time chess over WebSockets. Create an account, challenge opponents, watch moves sync live and look back through your games.",
+    stack: ["Next.js", "Node.js", "WebSockets", "Supabase"],
+    link: { href: "https://chess-360.vercel.app", label: "Play a game" },
+    art: <TourDiagram />,
+    className: "bg-[#0b3a52] text-white lg:col-span-5",
+  },
+  {
+    title: "URL Shortener",
+    category: "AWS serverless app",
+    description:
+      "Lambda generates the short link, DynamoDB stores the mapping, API Gateway triggers it all, and a hosted zone gives it a domain of its own.",
+    stack: ["AWS Lambda", "DynamoDB", "API Gateway"],
+    link: { href: "https://itsurl.com", label: "Shorten a link" },
+    art: <ShortcutDiagram />,
+    className: "bg-[#43cadb] text-[#082e40] lg:col-span-7",
+  },
+];
 
 export default function Projects() {
-  const projectsData = [
-    {
-      title: "Vyapro",
-      description:
-        "Mobile-first GST billing, inventory, and books for Indian SMBs — invoices, parties, stock, receivables, and reports from your phone.",
-      category: "Mobile Application",
-      image: (
-        <div className="w-full h-full bg-gradient-to-r from-teal-600 to-cyan-800 flex items-center justify-center">
-          <img
-            src="/vyapro-logo.png"
-            alt="Vyapro"
-            className="h-20 w-20 rounded-2xl shadow-lg -mt-8 object-cover"
-          />
-        </div>
-      ),
-      skills: [
-        { name: "Android", type: "tech" as const },
-        { name: "Expo", type: "framework" as const },
-        { name: "React Native", type: "framework" as const },
-        { name: "Firebase", type: "tech" as const },
-        { name: "TypeScript", type: "language" as const },
-      ],
-      links: {
-        live: "/vyapro",
-        liveLabel: "Project page",
-      },
-    },
-    {
-      title: "CDR View",
-      description: "Mobile app for viewing CorelDRAW .cdr files on iOS and Android, with export to PDF and JPG — clean, ad-free experience.",
-      category: "Mobile Application",
-      image: (
-        <div className="w-full h-full bg-gradient-to-r from-green-600 to-emerald-700 flex items-center justify-center">
-          <img
-            src="/cdr-logo.png"
-            alt="CDR View"
-            className="h-20 w-20 rounded-2xl shadow-lg -mt-8 object-cover"
-          />
-        </div>
-      ),
-      skills: [
-        { name: "iOS", type: "tech" as const },
-        { name: "Android", type: "tech" as const },
-        { name: "Expo", type: "framework" as const },
-        { name: "React Native", type: "framework" as const },
-        { name: "TypeScript", type: "language" as const },
-      ],
-      links: {
-        live: CDR_VIEWER_APP_STORE_URL,
-        liveLabel: "App Store",
-      }
-    },
-    {
-      title: "URL Shortner",
-      description: "A simple URL Shortner. Used AWS Services like: Lambda to generate short url, DynamoDB to store the mappings, API Gateway for Lambda trigger, Hosted Zones for custom domain integration.",
-      category: "AWS Serverless Application",
-      image: (
-        <div className="w-full h-full bg-gradient-to-r from-orange-500 to-red-500 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-white -mt-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-          </svg>
-        </div>
-      ),
-      skills: [
-        { name: "AWS Lambda", type: "tech" as const },
-        { name: "DynamoDB", type: "tech" as const },
-        { name: "API Gateway", type: "tech" as const }
-      ],
-      links: {
-        live: "https://itsurl.com"
-      }
-    },
-    {
-      title: "The Chess Website",
-      description: "A full-stack chess platform built with Next.js and Node.js, featuring real-time gameplay via WebSockets. Players can create accounts, challenge opponents, track game history, and enjoy live move synchronization with a responsive interface.",
-      category: "Full-Stack Web Application",
-      image: (
-        <div className="w-full h-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-20 w-20 text-white -mt-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-            {/* Chessboard Pattern */}
-            <rect x="4" y="4" width="16" height="16" strokeWidth="2" rx="1"/>
-            <rect x="4" y="4" width="4" height="4" fill="currentColor" opacity="0.3"/>
-            <rect x="12" y="4" width="4" height="4" fill="currentColor" opacity="0.3"/>
-            <rect x="8" y="8" width="4" height="4" fill="currentColor" opacity="0.3"/>
-            <rect x="16" y="8" width="4" height="4" fill="currentColor" opacity="0.3"/>
-            <rect x="4" y="12" width="4" height="4" fill="currentColor" opacity="0.3"/>
-            <rect x="12" y="12" width="4" height="4" fill="currentColor" opacity="0.3"/>
-            <rect x="8" y="16" width="4" height="4" fill="currentColor" opacity="0.3"/>
-            <rect x="16" y="16" width="4" height="4" fill="currentColor" opacity="0.3"/>
-          </svg>
-        </div>
-      ),
-      skills: [
-        { name: "Next.js", type: "framework" as const },
-        { name: "Node.js", type: "language" as const },
-        { name: "WebSockets", type: "tech" as const },
-        { name: "SupabaseDB", type: "tech" as const }
-      ],
-      links: {
-        live: "https://chess-360.vercel.app"
-      }
-    }
-  ];
-
   return (
-    <section id="projects" className="py-20">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="section-heading">Featured Projects</h2>
-          <div className="section-divider"></div>
-          <p className="section-description">
-            A selection of my recent work showcasing my expertise and problem-solving abilities.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projectsData.map((project, index) => (
-            <ProjectCard
-              key={index}
-              title={project.title}
-              description={project.description}
-              image={project.image}
-              category={project.category}
-              skills={project.skills}
-              links={project.links}
-            />
+    <section id="projects" className="py-20 lg:py-28">
+      <div className="wrap">
+        <h2 className="heading">Things I&apos;ve built</h2>
+        <div className="mt-12 grid gap-5 lg:grid-cols-12">
+          {PROJECTS.map((project) => (
+            <ProjectCard key={project.title} {...project} />
           ))}
         </div>
-        
-        <motion.div 
-          className="text-center mt-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+        <a
+          href="https://github.com/avi-watwani"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-link mt-10 inline-block text-xl"
         >
-          <Button 
-            size="lg" 
-            className="bg-primary text-white hover:bg-blue-600 inline-flex items-center"
-            onClick={() => window.open("https://github.com/avi-watwani", "_blank")}
-          >
-            <FaCodeBranch className="mr-2" />
-            View More Projects on GitHub
-          </Button>
-        </motion.div>
+          More projects on GitHub
+        </a>
       </div>
     </section>
   );

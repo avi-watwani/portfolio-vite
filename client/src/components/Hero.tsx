@@ -1,101 +1,77 @@
-import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
-import { FaLinkedin } from "react-icons/fa";
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import KnightsTour from "@/components/KnightsTour";
+import PoolWater, { type PoolHandle } from "@/components/PoolWater";
 import { scrollToSection } from "@/lib/scroll-to-section";
 
 export default function Hero() {
-  return (
-    <section id="home" className="min-h-screen flex items-center pt-20">
-      <div className="container mx-auto px-6 py-16 md:py-24">
-        <div className="flex flex-col md:flex-row items-center">
-          <motion.div
-            className="md:w-3/5 mb-12 md:mb-0"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-              Hi, I'm <span className="text-primary">Avi Watwani</span>
-            </h1>
-            <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-slate-600 dark:text-slate-400">
-              Software Engineer | AWS Certified Developer
-            </h2>
-            <p className="text-lg mb-8 max-w-2xl">
-              Software Engineer with a strong product startup background, expertise in Node.js, Next.js, NestJS, and Supabase. Passionate about building scalable and high-performance web applications.
-            </p>
-            <p className="text-lg mb-8 max-w-2xl">
-              Skilled in RESTful APIs, database optimization, cloud solutions and developing GenAI-driven product features, including LLM integrations, with a focus on performance, reliability, and user experience.
-            </p>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-8">
-              <div className="flex gap-4">
-                <Button
-                  size="lg"
-                  className="bg-primary text-white hover:bg-blue-600 px-6"
-                  onClick={() => scrollToSection("#projects")}
-                >
-                  View My Work
-                </Button>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="border-2 border-primary text-primary hover:bg-primary hover:text-white px-6"
-                  onClick={() => scrollToSection("#contact")}
-                >
-                  Contact Me
-                </Button>
-              </div>
-              <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
-                <span className="text-sm font-medium">Connect:</span>
-                <a
-                  href="https://linkedin.com/in/avi-watwani"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-primary transition-colors"
-                  title="LinkedIn"
-                >
-                  <FaLinkedin className="text-2xl w-6 h-6" />
-                </a>
-              </div>
-            </div>
-          </motion.div>
+  const pool = useRef<PoolHandle>(null);
+  const board = useRef<HTMLDivElement>(null);
+  const lastWake = useRef({ x: 0, y: 0 });
+  const [hasWater, setHasWater] = useState(false);
 
-          <motion.div
-            className="md:w-2/5 flex justify-center"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <div className="relative">
-              <div className="w-64 h-64 md:w-80 md:h-80 bg-primary/20 dark:bg-primary/10 rounded-full absolute top-0 left-0 -z-10 blur-3xl"></div>
-              <div className="w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-primary/30 p-2 relative overflow-hidden">
-                <img
-                  src="/avi-watwani-photo.png"
-                  alt="Avi Watwani - Software Engineer"
-                  className="w-full h-full rounded-full object-cover"
-                />
-              </div>
-              <div className="absolute -top-2 -right-2 bg-secondary text-white p-2 rounded-lg shadow-lg z-10">
-                <span className="flex items-center">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-5 w-5 mr-1"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                    />
-                  </svg>
-                  AWS Certified
-                </span>
-              </div>
-            </div>
-          </motion.div>
+  const splash = useCallback((x: number, y: number) => pool.current?.splash(x, y, 1), []);
+
+  // The knight drops into the pool as the page opens.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      const box = board.current?.getBoundingClientRect();
+      if (box) splash(box.left + box.width * 0.8125, box.top + box.height * 0.9375);
+    }, 500);
+    return () => window.clearTimeout(id);
+  }, [splash]);
+
+  const leaveWake = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    const { x, y } = lastWake.current;
+    if (Math.hypot(e.clientX - x, e.clientY - y) < 110) return;
+    lastWake.current = { x: e.clientX, y: e.clientY };
+    pool.current?.splash(e.clientX, e.clientY, 0.3);
+  };
+
+  return (
+    <section
+      id="home"
+      onPointerMove={leaveWake}
+      className="relative isolate overflow-hidden bg-pool text-pool-ink"
+    >
+      <div className="absolute inset-0 -z-10">
+        <PoolWater ref={pool} boardRef={board} onReady={setHasWater} />
+      </div>
+
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-14 gap-y-12 pb-16 pt-28 lg:min-h-[100svh] lg:grid-cols-[minmax(0,1fr)_min(44vw,calc(100svh-17rem),33rem)] lg:pb-12 lg:pt-24">
+        <div>
+          <h1 className="font-display text-[min(17vw,7.5rem)] font-normal leading-[0.88] lg:text-[min(8.4vw,7.9rem)]">
+            Avi
+            <br />
+            Watwani
+          </h1>
+          <p className="mt-8 max-w-[34rem] text-2xl font-semibold leading-snug">
+            Software engineer in Mumbai, AWS certified. I build backends, web apps and AI
+            features.
+          </p>
+          <p className="mt-4 max-w-[32rem] text-lg font-medium leading-relaxed">
+            Off the clock it&apos;s chess, travel, swimming and music. This board has all four: the
+            knight tours the pool, and every square plays a note.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button
+              type="button"
+              className="btn bg-float text-[#082e40]"
+              onClick={() => scrollToSection("#projects")}
+            >
+              See my work
+            </button>
+            <button
+              type="button"
+              className="btn border-2 border-pool-ink"
+              onClick={() => scrollToSection("#contact")}
+            >
+              Get in touch
+            </button>
+          </div>
         </div>
+
+        <KnightsTour boardRef={board} painted={!hasWater} onLand={splash} />
       </div>
     </section>
   );

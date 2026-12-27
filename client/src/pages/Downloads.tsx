@@ -15,7 +15,7 @@ export default function Downloads() {
           <code className="text-sm">.cdr</code> files and export to JPG or PDF.
         </p>
         <div>
-          <Button asChild size="lg" className="bg-primary text-white hover:bg-blue-600">
+          <Button asChild size="lg">
             <a href={CDR_VIEWER_APP_STORE_URL} target="_blank" rel="noopener noreferrer">
               View on the App Store
             </a>

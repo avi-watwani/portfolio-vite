@@ -20,7 +20,7 @@ export default function VyaproDownloads() {
           allow installs from this browser or unknown sources.
         </p>
         <div>
-          <Button asChild size="lg" className="bg-primary text-white hover:bg-blue-600">
+          <Button asChild size="lg">
             <a href={VYAPRO_APK_URL} rel="noopener noreferrer">
               Download vyapro.apk
             </a>
