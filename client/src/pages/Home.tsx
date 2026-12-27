@@ -6,6 +6,7 @@ import Experience from "@/components/Experience";
 import ClientWork from "@/components/ClientWork";
 import Projects from "@/components/Projects";
 import Certifications from "@/components/Certifications";
+import OffTheClock from "@/components/OffTheClock";
 import Contact from "@/components/Contact";
 import { consumePendingHomeScroll } from "@/lib/scroll-to-section";
 
@@ -20,11 +21,12 @@ export default function Home() {
     <main>
       <Hero />
       <About />
-      <Skills />
-      <Experience />
-      <ClientWork />
       <Projects />
+      <ClientWork />
+      <Experience />
+      <Skills />
       <Certifications />
+      <OffTheClock />
       <Contact />
     </main>
   );

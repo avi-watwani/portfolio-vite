@@ -1,27 +1,19 @@
-import ContactInfo from "./ContactInfo";
 import ContactForm from "./ContactForm";
+import ContactInfo from "./ContactInfo";
 
+/** The deep end: always uses the night palette, whatever the theme. */
 export default function Contact() {
   return (
-    <section id="contact" className="py-20 bg-slate-100 dark:bg-slate-800/50">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="section-heading">Get In Touch</h2>
-          <div className="section-divider"></div>
-          <p className="section-description">
-            Have a project in mind or want to discuss opportunities? I'd love to hear from you!
+    <section id="contact" className="dark bg-background py-20 text-foreground lg:py-28">
+      <div className="wrap grid gap-14 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <h2 className="heading">Your move</h2>
+          <p className="mb-12 mt-6 max-w-[40ch] text-xl leading-relaxed">
+            Have a project in mind, or a role to talk about? I&apos;d love to hear from you.
           </p>
+          <ContactInfo />
         </div>
-        
-        <div className="flex flex-col lg:flex-row gap-12">
-          <div className="lg:w-1/2">
-            <ContactInfo />
-          </div>
-          
-          <div className="lg:w-1/2">
-            <ContactForm />
-          </div>
-        </div>
+        <ContactForm />
       </div>
     </section>
   );

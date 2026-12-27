@@ -15,8 +15,8 @@ export default function CdrViewerPageShell({
   children,
 }: CdrViewerPageShellProps) {
   return (
-    <main className="px-6 pt-32 pb-16 md:pt-36 md:pb-20">
-      <article className="container mx-auto w-full">
+    <main className="pt-32 pb-16 md:pt-36 md:pb-20">
+      <article className="wrap">
         <header className="space-y-3 md:space-y-4">
           {!showLogo ? (
             <p className="text-sm font-medium text-primary">
@@ -35,29 +35,30 @@ export default function CdrViewerPageShell({
                 className="h-10 w-10 shrink-0 rounded-xl shadow-sm md:h-12 md:w-12"
               />
             ) : null}
-            <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl lg:text-5xl">
+            <h1 className="font-display text-4xl leading-tight text-foreground md:text-5xl lg:text-6xl">
               {title}
             </h1>
           </div>
           {subtitle ? (
-            <p className="text-base text-muted-foreground leading-relaxed md:text-lg">
+            <p className="max-w-3xl text-lg text-muted-foreground leading-relaxed md:text-xl">
               {subtitle}
             </p>
           ) : null}
         </header>
 
-        {/* Card chrome for child sections; `p-*` overrides global `section { py-20 }`. */}
+        {/* Card chrome for child sections; one streamlined corner, as on the home page panels. */}
         <div
           className={[
             "mt-8 grid grid-cols-1 gap-6 text-slate-700 dark:text-slate-300 leading-relaxed",
             "md:mt-10 md:grid-cols-2 md:gap-6",
             "xl:grid-cols-3 xl:gap-8",
-            "[&_section]:rounded-xl",
+            "[&_section]:rounded-md",
             "[&_section]:border",
             "[&_section]:border-slate-200",
             "dark:[&_section]:border-slate-700",
             "[&_section]:bg-white",
             "dark:[&_section]:bg-slate-800/60",
+            "[&_section]:rounded-br-[3.5rem]",
             "[&_section]:p-6",
             "lg:[&_section]:p-8",
           ].join(" ")}

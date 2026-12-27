@@ -2,144 +2,192 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Day: a sunlit pool. Night (.dark): the same pool after hours, lit from below. */
 :root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 207 90% 54%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 16 100% 50%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 262 80% 63%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 222.2 84% 4.9%;
-  --radius: 0.5rem;
-  
-  --chart-1: 207 90% 54%; /* primary */
-  --chart-2: 16 100% 50%; /* secondary */
-  --chart-3: 262 80% 63%; /* accent */
-  --chart-4: 334 85% 45%; /* additional chart color */
-  --chart-5: 151 60% 45%; /* additional chart color */
+  --ink: 203 78% 14%;
+  --pool: 186 68% 55%;
+  --pool-ink: 203 78% 14%;
+  --rope: 5 82% 53%;
+  --float: 45 100% 58%;
+  --rope-idle: 0 0% 100%;
 
-  --sidebar-background: 0 0% 100%;
-  --sidebar-foreground: 222.2 84% 4.9%;
-  --sidebar-primary: 207 90% 54%;
-  --sidebar-primary-foreground: 210 40% 98%;
-  --sidebar-accent: 262 80% 63%;
-  --sidebar-accent-foreground: 210 40% 98%;
-  --sidebar-border: 214.3 31.8% 91.4%;
-  --sidebar-ring: 222.2 84% 4.9%;
+  --background: 184 50% 97%;
+  --foreground: 203 78% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 203 78% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 203 78% 14%;
+  --primary: 198 100% 27%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 45 100% 58%;
+  --secondary-foreground: 203 78% 14%;
+  --muted: 186 48% 92%;
+  --muted-foreground: 202 38% 34%;
+  --accent: 186 55% 86%;
+  --accent-foreground: 203 78% 14%;
+  --destructive: 5 76% 44%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 188 40% 82%;
+  --input: 190 30% 70%;
+  --ring: 198 100% 27%;
+  --radius: 0.5rem;
+
+  --chart-1: 198 100% 27%;
+  --chart-2: 5 82% 53%;
+  --chart-3: 45 100% 58%;
+  --chart-4: 186 68% 45%;
+  --chart-5: 203 78% 14%;
+
+  --sidebar-background: 184 50% 97%;
+  --sidebar-foreground: 203 78% 14%;
+  --sidebar-primary: 198 100% 27%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 186 55% 86%;
+  --sidebar-accent-foreground: 203 78% 14%;
+  --sidebar-border: 188 40% 82%;
+  --sidebar-ring: 198 100% 27%;
 }
 
 .dark {
-  --background: 240 10% 3.9%;
-  --foreground: 210 40% 98%;
-  --card: 240 10% 3.9%;
-  --card-foreground: 210 40% 98%;
-  --popover: 240 10% 3.9%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 207 90% 54%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 16 100% 50%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --accent: 262 80% 63%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 212.7 26.8% 83.9%;
+  --ink: 203 78% 9%;
+  --pool: 200 90% 22%;
+  --pool-ink: 184 60% 95%;
+  --rope: 5 88% 62%;
+  --rope-idle: 192 40% 72%;
 
-  --sidebar-background: 240 10% 3.9%;
-  --sidebar-foreground: 210 40% 98%;
-  --sidebar-primary: 207 90% 54%;
-  --sidebar-primary-foreground: 210 40% 98%;
-  --sidebar-accent: 262 80% 63%;
-  --sidebar-accent-foreground: 210 40% 98%;
-  --sidebar-border: 217.2 32.6% 17.5%;
-  --sidebar-ring: 212.7 26.8% 83.9%;
+  --background: 203 78% 11%;
+  --foreground: 184 50% 94%;
+  --card: 202 65% 16%;
+  --card-foreground: 184 50% 94%;
+  --popover: 202 65% 16%;
+  --popover-foreground: 184 50% 94%;
+  --primary: 186 72% 60%;
+  --primary-foreground: 203 78% 10%;
+  --secondary: 45 100% 58%;
+  --secondary-foreground: 203 78% 14%;
+  --muted: 202 55% 15%;
+  --muted-foreground: 192 32% 72%;
+  --accent: 201 55% 22%;
+  --accent-foreground: 184 50% 94%;
+  --destructive: 5 80% 62%;
+  --destructive-foreground: 203 78% 10%;
+  --border: 201 45% 24%;
+  --input: 199 38% 38%;
+  --ring: 186 72% 60%;
+
+  --sidebar-background: 205 72% 8%;
+  --sidebar-foreground: 184 50% 94%;
+  --sidebar-primary: 186 72% 60%;
+  --sidebar-primary-foreground: 203 78% 10%;
+  --sidebar-accent: 201 55% 22%;
+  --sidebar-accent-foreground: 184 50% 94%;
+  --sidebar-border: 201 45% 24%;
+  --sidebar-ring: 186 72% 60%;
 }
 
 @layer base {
   * {
     @apply border-border;
   }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
   body {
-    @apply bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 transition-colors duration-300;
-    font-family: 'Inter', sans-serif;
+    @apply bg-background font-sans text-foreground;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    /* Shrikhand ships one weight; never let the browser fake a bolder one. */
+    font-synthesis: none;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-semibold;
+    text-wrap: balance;
   }
   section {
-    @apply py-20;
-    scroll-margin-top: 2rem;
+    scroll-margin-top: 4rem;
   }
-}
-
-@layer utilities {
-  .section-heading {
-    @apply text-3xl md:text-4xl font-bold mb-4 text-center;
+  ::selection {
+    background: hsl(var(--float));
+    color: hsl(203 78% 14%);
   }
-  .section-divider {
-    @apply w-20 h-1 bg-primary mx-auto;
-  }
-  .section-description {
-    @apply mt-4 max-w-2xl mx-auto text-slate-600 dark:text-slate-400 text-center;
-  }
-  .custom-scrollbar {
-    scrollbar-width: thin;
-    scrollbar-color: rgb(203 213 225) transparent;
-  }
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: rgb(203 213 225);
-    border-radius: 3px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(148 163 184);
-  }
-  .dark .custom-scrollbar {
-    scrollbar-color: rgb(71 85 105) transparent;
-  }
-  .dark .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: rgb(71 85 105);
-  }
-  .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(100 116 139);
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  .skill-bg-tech {
-    @apply bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300;
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
   }
-  .skill-bg-framework {
-    @apply bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300;
+  .heading {
+    @apply font-display text-[min(3rem,12.5vw)] font-normal leading-[1.02] sm:text-6xl lg:text-7xl;
   }
-  .skill-bg-language {
-    @apply bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300;
+  .text-link {
+    @apply font-semibold underline decoration-2 underline-offset-4 transition-colors;
+    text-decoration-color: hsl(var(--rope));
   }
-  .skill-bg-tool {
-    @apply bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-300;
+  .text-link:hover {
+    text-decoration-color: currentColor;
   }
-  .skill-badge {
-    @apply px-2 py-1 rounded text-xs inline-block;
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full px-6 py-2.5 text-lg font-semibold leading-tight transition-transform duration-200 active:translate-y-0.5;
+  }
+  /* One big streamlined corner, like the balconies along Marine Drive. */
+  .deco-corner {
+    border-radius: 0.375rem 0.375rem clamp(4rem, 12vw, 8rem) 0.375rem;
+  }
+
+  /* Pool lane rope: a string of float beads. --from/--to colour the active stretch. */
+  .rope {
+    --from: 0%;
+    --to: 0%;
+    height: 14px;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--rope-idle)) var(--from),
+      hsl(var(--rope)) var(--from) var(--to),
+      hsl(var(--rope-idle)) var(--to)
+    );
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14'%3E%3Crect y='6' width='18' height='2'/%3E%3Crect x='1' width='14' height='14' rx='4'/%3E%3C/svg%3E") repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14'%3E%3Crect y='6' width='18' height='2'/%3E%3Crect x='1' width='14' height='14' rx='4'/%3E%3C/svg%3E") repeat-x;
+  }
+
+  /* Snap to whole beads so none is cut or two-toned. */
+  @supports (width: round(down, 100%, 18px)) {
+    .rope {
+      width: round(down, 100%, 18px);
+      background: linear-gradient(
+        90deg,
+        hsl(var(--rope-idle)) round(var(--from), 18px),
+        hsl(var(--rope)) round(var(--from), 18px) round(var(--to), 18px),
+        hsl(var(--rope-idle)) round(var(--to), 18px)
+      );
+    }
+  }
+
+  .knight-hop {
+    animation: hop 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .knight-bob {
+    animation: bob 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes hop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.35) rotate(-8deg); }
+  100% { transform: scale(1); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(-2%) rotate(-3deg); }
+  50% { transform: translateY(2%) rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

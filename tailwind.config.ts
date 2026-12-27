@@ -5,12 +5,36 @@ export default {
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Anek Latin"', "system-ui", "sans-serif"],
+        display: ["Shrikhand", '"Anek Latin"', "serif"],
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        // Pool palette (see index.css). `slate` is re-tinted towards pool water so
+        // the product pages pick up the same world without per-page overrides.
+        ink: "hsl(var(--ink))",
+        pool: "hsl(var(--pool))",
+        "pool-ink": "hsl(var(--pool-ink))",
+        rope: "hsl(var(--rope))",
+        float: "hsl(var(--float))",
+        slate: {
+          50: "#f3fbfc",
+          100: "#e4f5f7",
+          200: "#c9e7eb",
+          300: "#a9d3db",
+          400: "#86b5c3",
+          500: "#557f92",
+          600: "#3a6378",
+          700: "#1f4960",
+          800: "#0e3349",
+          900: "#082539",
+          950: "#051827",
+        },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

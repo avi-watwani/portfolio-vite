@@ -5,7 +5,8 @@ export function scrollToSection(sectionId: string) {
   // Wait for layout changes (e.g. mobile menu closing) before scrolling.
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      element.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
     });
   });
 }
