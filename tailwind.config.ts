@@ -7,7 +7,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Anek Latin"', "system-ui", "sans-serif"],
-        display: ["Shrikhand", '"Anek Latin"', "serif"],
+        display: ["Fraunces", "Georgia", "serif"],
       },
       borderRadius: {
         lg: "var(--radius)",

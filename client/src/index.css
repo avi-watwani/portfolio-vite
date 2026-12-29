@@ -96,7 +96,7 @@
     @apply bg-background font-sans text-foreground;
     font-size: 1.0625rem;
     line-height: 1.6;
-    /* Shrikhand ships one weight; never let the browser fake a bolder one. */
+    /* Fraunces is loaded as one face (soft italic, 600); never fake another. */
     font-synthesis: none;
   }
   h1, h2, h3, h4, h5, h6 {
