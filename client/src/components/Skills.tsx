@@ -1,87 +1,67 @@
-import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
 
-type Level = "Expert" | "Advanced" | "Familiar";
+const EXPERT = ["Node.js", "Express.js", "Ruby on Rails", "MySQL", "LLM integration"];
 
-/** Like a score's dynamics: the better I know it, the louder it's set. */
-const VOLUME: Record<Level, string> = {
-  Expert: "font-display text-4xl sm:text-5xl lg:text-6xl",
-  Advanced: "text-2xl font-semibold sm:text-3xl",
-  Familiar: "text-xl text-muted-foreground",
-};
-
-const GROUPS: { title: string; skills: [string, Level][] }[] = [
+const ADVANCED = [
   {
     title: "Backend",
-    skills: [
-      ["Node.js", "Expert"],
-      ["Express.js", "Expert"],
-      ["Ruby on Rails", "Expert"],
-      ["LLM integration", "Expert"],
-      ["NestJS", "Advanced"],
-      ["Python (Django)", "Advanced"],
-      ["PHP (Laravel, CodeIgniter)", "Advanced"],
-      ["RAG pipelines", "Advanced"],
-    ],
+    skills: ["NestJS", "Python (Django)", "PHP (Laravel, CodeIgniter)", "RAG pipelines"],
   },
-  {
-    title: "Databases and APIs",
-    skills: [
-      ["MySQL", "Expert"],
-      ["MongoDB", "Advanced"],
-      ["Firebase", "Advanced"],
-      ["PostgreSQL", "Advanced"],
-      ["GraphQL", "Advanced"],
-      ["Supabase", "Familiar"],
-    ],
-  },
-  {
-    title: "Cloud and DevOps",
-    skills: [
-      ["AWS", "Advanced"],
-      ["GitHub Actions", "Advanced"],
-      ["Docker", "Advanced"],
-      ["Kubernetes", "Advanced"],
-      ["n8n workflows", "Familiar"],
-    ],
-  },
-  {
-    title: "Frontend",
-    skills: [
-      ["Next.js", "Advanced"],
-      ["JavaScript / TypeScript", "Advanced"],
-      ["React", "Familiar"],
-    ],
-  },
+  { title: "Databases and APIs", skills: ["PostgreSQL", "MongoDB", "Firebase", "GraphQL"] },
+  { title: "Cloud and DevOps", skills: ["AWS", "Docker", "Kubernetes", "GitHub Actions"] },
+  { title: "Frontend", skills: ["Next.js", "JavaScript / TypeScript"] },
 ];
+
+const FAMILIAR = ["React", "Supabase", "n8n workflows"];
+
+const SKILL_TEXT = "text-xl font-semibold leading-snug";
+
+function Level({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-5 border-t-2 border-foreground pt-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12">
+      <h3 className="font-display text-3xl font-normal leading-none">{name}</h3>
+      {children}
+    </div>
+  );
+}
 
 export default function Skills() {
   return (
     <section id="skills" className="py-20 lg:py-28">
       <div className="wrap">
-        <h2 className="heading">What I play loudest</h2>
-        <p className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-1">
-          <span className="text-xl">Size shows how well I know it:</span>
-          {(Object.keys(VOLUME) as Level[]).map((level) => (
-            <span key={level} className={cn(VOLUME[level], level === "Expert" && "!text-4xl")}>
-              {level.toLowerCase()}
-            </span>
-          ))}
-        </p>
+        <h2 className="heading">What I play best</h2>
 
-        <div className="mt-14 space-y-12">
-          {GROUPS.map((group) => (
-            <div key={group.title} className="grid gap-4 border-t-2 border-foreground pt-6 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-16">
-              <h3 className="text-xl">{group.title}</h3>
-              <ul className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
-                {group.skills.map(([name, level]) => (
-                  <li key={name} className={cn("relative leading-tight", VOLUME[level])}>
-                    {name}
-                    <span className="sr-only">, {level}</span>
-                  </li>
-                ))}
-              </ul>
+        <div className="mt-12 space-y-12">
+          <Level name="Expert">
+            <ul className={`${SKILL_TEXT} flex flex-wrap gap-x-10 gap-y-2`}>
+              {EXPERT.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </Level>
+
+          <Level name="Advanced">
+            <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
+              {ADVANCED.map((group) => (
+                <div key={group.title}>
+                  <h4 className="text-base font-normal text-muted-foreground">{group.title}</h4>
+                  <ul className={`${SKILL_TEXT} mt-2 space-y-1.5`}>
+                    {group.skills.map((skill) => (
+                      <li key={skill}>{skill}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-          ))}
+          </Level>
+
+          <Level name="Familiar">
+            <ul className={`${SKILL_TEXT} flex flex-wrap gap-x-10 gap-y-2`}>
+              {FAMILIAR.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </Level>
         </div>
       </div>
     </section>
