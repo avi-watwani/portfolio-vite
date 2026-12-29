@@ -103,6 +103,10 @@
     @apply font-semibold;
     text-wrap: balance;
   }
+  /* Clear the 4rem fixed header, plus some air above the heading. */
+  section h2 {
+    scroll-margin-top: 6.5rem;
+  }
   section {
     scroll-margin-top: 4rem;
   }

@@ -1,6 +1,8 @@
 export function scrollToSection(sectionId: string) {
-  const element = document.querySelector(sectionId);
-  if (!element) return;
+  const section = document.querySelector(sectionId);
+  if (!section) return;
+  // Land on the heading, not the section's edge, so its padding doesn't read as a gap.
+  const element = section.querySelector("h2") ?? section;
 
   // Wait for layout changes (e.g. mobile menu closing) before scrolling.
   requestAnimationFrame(() => {
