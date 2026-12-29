@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Services from "@/components/Services";
 import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
 import ClientWork from "@/components/ClientWork";
@@ -21,6 +22,7 @@ export default function Home() {
     <main>
       <Hero />
       <About />
+      <Services />
       <Projects />
       <ClientWork />
       <Experience />
