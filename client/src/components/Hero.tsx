@@ -40,7 +40,7 @@ export default function Hero() {
 
       <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-14 gap-y-12 pb-16 pt-28 lg:min-h-[100svh] lg:grid-cols-[minmax(0,1fr)_min(44vw,calc(100svh-17rem),33rem)] lg:pb-12 lg:pt-24">
         <div>
-          <h1 className="font-display text-[min(22vw,9.5rem)] font-normal leading-[0.88] lg:text-[min(10.8vw,10.25rem)]">
+          <h1 className="font-display text-[min(17vw,7.5rem)] font-normal leading-[0.88] lg:text-[min(8.4vw,7.9rem)]">
             Avi
             <br />
             Watwani
